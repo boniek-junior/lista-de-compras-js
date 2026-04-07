@@ -1,0 +1,421 @@
+/* ===========================
+   Reset & Base
+   =========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink:        #E8265E;
+  --pink-dark:   #c91f52;
+  --pink-light:  #fce8ef;
+  --bg:          #F5F5FA;
+  --white:       #ffffff;
+  --text:        #1E1E1E;
+  --text-muted:  #999999;
+  --border:      #E0E0E0;
+  --radius:      8px;
+  --font:        'Poppins', sans-serif;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  min-height: 100vh;
+}
+
+/* ===========================
+   App wrapper
+   =========================== */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ===========================
+   Header / Logo
+   =========================== */
+.header {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pink);
+  text-decoration: none;
+}
+
+.logo-icon {
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--pink);
+  letter-spacing: -0.3px;
+}
+
+/* ===========================
+   Container / Main
+   =========================== */
+.container {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 40px 24px 120px;
+  flex: 1;
+}
+
+/* ===========================
+   Link Voltar
+   =========================== */
+.link-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--pink);
+  text-decoration: none;
+  margin-bottom: 16px;
+  transition: opacity 0.15s ease;
+}
+
+.link-voltar:hover {
+  opacity: 0.75;
+}
+
+/* ===========================
+   Título
+   =========================== */
+.titulo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 28px;
+  line-height: 1.2;
+}
+
+/* ===========================
+   Área de adicionar
+   =========================== */
+.add-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.input-text {
+  flex: 1;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-text::placeholder {
+  color: var(--text-muted);
+}
+
+.input-text:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(232, 38, 94, 0.1);
+}
+
+.btn-adicionar {
+  flex-shrink: 0;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--white);
+  background: var(--pink);
+  border: none;
+  border-radius: var(--radius);
+  padding: 13px 24px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-adicionar:hover {
+  background: var(--pink-dark);
+}
+
+.btn-adicionar:active {
+  transform: scale(0.98);
+}
+
+/* ===========================
+   Mensagem de erro
+   =========================== */
+.msg-erro {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--pink);
+  min-height: 20px;
+  padding-left: 2px;
+  margin-bottom: 12px;
+}
+
+/* ===========================
+   Lista
+   =========================== */
+.lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 12px;
+}
+
+/* ===========================
+   Item
+   =========================== */
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 16px 16px 20px;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.15s ease;
+  animation: item-in 0.22s ease both;
+}
+
+@keyframes item-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.item:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+/* ===========================
+   Label / Checkbox
+   =========================== */
+.item-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+  user-select: none;
+}
+
+/* Esconde checkbox nativo */
+.item-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Círculo customizado */
+.item-check-circle {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  position: relative;
+}
+
+/* Checkmark via pseudo-elemento */
+.item-check-circle::after {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 9px;
+  border: 2px solid white;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+/* Estado: marcado */
+.item-checkbox:checked ~ .item-check-circle {
+  background: var(--pink);
+  border-color: var(--pink);
+}
+
+.item-checkbox:checked ~ .item-check-circle::after {
+  opacity: 1;
+}
+
+/* Texto riscado quando concluído */
+.item-checkbox:checked ~ .item-texto {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.item-texto {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--text);
+  transition: color 0.15s ease, text-decoration 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Hover no círculo */
+.item-label:hover .item-check-circle {
+  border-color: var(--pink);
+}
+
+/* ===========================
+   Botão Remover (lixeira)
+   =========================== */
+.btn-remover {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: #BBBBBB;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+  margin-left: 8px;
+}
+
+.btn-remover:hover {
+  color: var(--pink);
+  background: var(--pink-light);
+}
+
+/* ===========================
+   Alert barra inferior
+   =========================== */
+.alert {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  width: calc(100% - 48px);
+  max-width: 572px;
+  background: var(--pink);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  z-index: 100;
+}
+
+/* Classe para mostrar — adicionar via JS */
+.alert.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.alert-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.alert-left span {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.alert-close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+  border-radius: 4px;
+  opacity: 0.8;
+  transition: opacity 0.15s ease;
+}
+
+.alert-close:hover {
+  opacity: 1;
+}
+
+/* ===========================
+   Responsividade
+   =========================== */
+@media (max-width: 480px) {
+  .container {
+    padding: 28px 16px 100px;
+  }
+
+  .titulo {
+    font-size: 1.4rem;
+  }
+
+  .add-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn-adicionar {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .alert {
+    width: calc(100% - 32px);
+    bottom: 16px;
+  }
+}
